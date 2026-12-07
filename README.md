@@ -1,2 +1,3 @@
-# kaggle-cron-pinger
-Scheduled cron trigger
+# Scheduled Dispatcher
+
+Public cron trigger dispatching private repository workflows.

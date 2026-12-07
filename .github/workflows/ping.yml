@@ -1,0 +1,31 @@
+name: Scheduled Dispatcher
+
+on:
+  schedule:
+    # Mon-Fri 07:47, 08:11, 08:37 IST (02:17, 02:41, 03:07 UTC)
+    - cron: "17 2 * * 1-5"
+    - cron: "41 2 * * 1-5"
+    - cron: "7 3 * * 1-5"
+    # Temporary live schedule verification slot (removed right after check)
+    - cron: "7 5 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Trigger target workflow
+        env:
+          DISPATCH_PAT: ${{ secrets.DISPATCH_PAT }}
+          TARGET_DISPATCH_URL: ${{ secrets.TARGET_DISPATCH_URL }}
+        run: |
+          curl -fsS -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${DISPATCH_PAT}" \
+            -H "Content-Type: application/json" \
+            "${TARGET_DISPATCH_URL}" \
+            -d '{"ref":"main","inputs":{"source_mode":"pull_kaggle","mode_override":"keep","force_holiday":"false","skip_if_active":"true"}}'
+          echo "Dispatch request accepted."
