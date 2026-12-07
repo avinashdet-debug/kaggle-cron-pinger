@@ -6,9 +6,6 @@ on:
     - cron: "17 2 * * 1-5"
     - cron: "41 2 * * 1-5"
     - cron: "7 3 * * 1-5"
-    # Temporary off-market schedule test slots (21:32 & 21:37 IST)
-    - cron: "2 16 * * *"
-    - cron: "7 16 * * *"
   workflow_dispatch:
 
 permissions: {}
